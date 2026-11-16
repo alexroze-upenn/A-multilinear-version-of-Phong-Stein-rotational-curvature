@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this formalization and include the verified Git commit hash."
+title: "A multilinear version of Phong–Stein rotational curvature: Lean formalization"
+type: software
+authors:
+  - family-names: Rose
+    given-names: Alex
+repository-code: "https://github.com/alexroze-upenn/A-multilinear-version-of-Phong-Stein-rotational-curvature"
+url: "https://github.com/alexroze-upenn/A-multilinear-version-of-Phong-Stein-rotational-curvature"
+license: Apache-2.0
+abstract: >-
+  Lean 4 and Mathlib formalization of the polynomial case of the first
+  theorem, relative to an explicitly stated Gressman sufficiency criterion.
+  The geometric estimates, area formulas, Bezout bound, and Crofton identity
+  are proved. See the repository for the precise statement and axiom policy.

@@ -1,0 +1,11 @@
+/.lake
+/.env
+/.env.*
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

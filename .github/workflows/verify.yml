@@ -1,0 +1,40 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and enforce axiom policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build from pinned dependencies
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: MyPaper
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          # Cache dependencies only through the official Mathlib cache.
+          # Each CI run rebuilds this project's proofs from source.
+          use-github-cache: 'false'
+      - name: Run all detailed axiom audits
+        working-directory: MyPaper
+        run: ./scripts/verify.sh
+      - name: Check dependency pins stayed unchanged
+        run: git diff --exit-code -- MyPaper/lean-toolchain MyPaper/lake-manifest.json

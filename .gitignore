@@ -1,0 +1,11 @@
+# Local build artifacts and editor/environment files
+**/.lake/
+**/.env
+**/.env.*
+**/__pycache__/
+**/.DS_Store
+# Environment-owned directories are never published.
+MyPaper/.git/
+MyPaper/.agents/
+MyPaper/.codex/
+MyPaper/.aws/
