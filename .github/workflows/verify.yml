@@ -24,7 +24,7 @@ jobs:
       - name: Build from pinned dependencies
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
-          lake-package-directory: MyPaper
+          lake-package-directory: .
           auto-config: 'false'
           build: 'true'
           test: 'false'
@@ -34,7 +34,7 @@ jobs:
           # Each CI run rebuilds this project's proofs from source.
           use-github-cache: 'false'
       - name: Run all detailed axiom audits
-        working-directory: MyPaper
+        working-directory: .
         run: ./scripts/verify.sh
       - name: Check dependency pins stayed unchanged
-        run: git diff --exit-code -- MyPaper/lean-toolchain MyPaper/lake-manifest.json
+        run: git diff --exit-code -- lean-toolchain lake-manifest.json

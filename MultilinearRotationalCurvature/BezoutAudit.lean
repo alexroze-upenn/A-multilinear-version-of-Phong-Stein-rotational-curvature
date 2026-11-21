@@ -1,0 +1,42 @@
+/-
+Copyright (c) 2026 Alex Rose. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alex Rose
+-/
+import MultilinearRotationalCurvature.BezoutReduction
+import MultilinearRotationalCurvature.External.Bezout
+
+/-! Independent audit of the full Bézout proof and the former external
+interface, now a proved theorem. The older conditional reductions remain
+available but are not used by the full proof. -/
+#check MultilinearRotationalCurvature.Bezout.bezout_nonsingular_real
+#check MultilinearRotationalCurvature.External.bezout_nonsingular_real
+#check MultilinearRotationalCurvature.Bezout.bound_dimension_zero
+#check MultilinearRotationalCurvature.Bezout.bound_dimension_one
+#check MultilinearRotationalCurvature.Bezout.encard_zeroSet_le_finrank
+#check MultilinearRotationalCurvature.Bezout.nonsingular_bound_of_dense_fiber_bound
+#check MultilinearRotationalCurvature.Bezout.GenericCoordinateRingBound
+#check MultilinearRotationalCurvature.Bezout.nonsingular_bound_of_generic_coordinate_ring_bound
+
+#print axioms MultilinearRotationalCurvature.Bezout.degree_pos_of_surjective
+#print axioms MultilinearRotationalCurvature.Bezout.bound_of_degreeProduct_eq_zero
+#print axioms MultilinearRotationalCurvature.Bezout.bound_dimension_zero
+#print axioms MultilinearRotationalCurvature.Bezout.bound_dimension_one
+#print axioms MultilinearRotationalCurvature.Bezout.evaluation_surjective
+#print axioms MultilinearRotationalCurvature.Bezout.card_le_finrank_quotient
+#print axioms MultilinearRotationalCurvature.Bezout.encard_zeroSet_le_finrank
+#print axioms MultilinearRotationalCurvature.Bezout.exists_local_chart
+#print axioms MultilinearRotationalCurvature.Bezout.exists_isolating_neighborhood
+#print axioms MultilinearRotationalCurvature.Bezout.exists_target_neighborhood
+#print axioms MultilinearRotationalCurvature.Bezout.finite_roots_persist
+#print axioms MultilinearRotationalCurvature.Bezout.nonsingular_bound_of_dense_fiber_bound
+#print axioms MultilinearRotationalCurvature.Bezout.fiber_encard_le_finrank
+#print axioms MultilinearRotationalCurvature.Bezout.nonsingular_bound_of_generic_coordinate_ring_bound
+#print axioms MultilinearRotationalCurvature.Bezout.polynomial_eq_zero_of_eventually
+#print axioms MultilinearRotationalCurvature.Bezout.relation_zero_of_interpolation
+#print axioms MultilinearRotationalCurvature.Bezout.card_simplex_le_weighted
+#print axioms MultilinearRotationalCurvature.Bezout.weighted_dimension_inequality
+#print axioms MultilinearRotationalCurvature.Bezout.bound_of_simplex_growth
+#print axioms MultilinearRotationalCurvature.Bezout.finite_nonsingular_bound
+#print axioms MultilinearRotationalCurvature.Bezout.bezout_nonsingular_real
+#print axioms MultilinearRotationalCurvature.External.bezout_nonsingular_real

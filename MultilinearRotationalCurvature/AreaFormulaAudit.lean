@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 Alex Rose. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alex Rose
+-/
+import MultilinearRotationalCurvature.External.AreaFormula
+
+#print MultilinearRotationalCurvature.AreaFormula.euclidean_area_formula
+#print axioms MultilinearRotationalCurvature.AreaFormula.continuous_normDet
+#print axioms MultilinearRotationalCurvature.AreaFormula.norm_fderiv_sub_le
+#print axioms MultilinearRotationalCurvature.AreaFormula.image_measure_le_of_dist_le
+#print axioms MultilinearRotationalCurvature.AreaFormula.approximate_image_le
+#print axioms MultilinearRotationalCurvature.AreaFormula.exists_regularized_metric
+#print axioms MultilinearRotationalCurvature.AreaFormula.image_le_linear_area_add_error
+#print axioms MultilinearRotationalCurvature.AreaFormula.linear_area_le_image_add_error
+#print axioms MultilinearRotationalCurvature.AreaFormula.euclidean_area_formula
+
+#print axioms MultilinearRotationalCurvature.External.euclidean_area_formula

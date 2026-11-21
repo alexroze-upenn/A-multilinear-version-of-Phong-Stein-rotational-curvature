@@ -1,0 +1,170 @@
+/-
+Copyright (c) 2026 Alex Rose. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alex Rose
+-/
+import MultilinearRotationalCurvature
+
+#print axioms MultilinearRotationalCurvature.ennreal_prod_iSup
+#print axioms MultilinearRotationalCurvature.prod_lintegral_le_of_pointwise_product
+#print axioms MultilinearRotationalCurvature.integralBound_jacobian
+#print axioms MultilinearRotationalCurvature.geometricBound_lintegral
+#print axioms MultilinearRotationalCurvature.integralBound_kernel_factorization
+#print axioms MultilinearRotationalCurvature.integralBound_inverse_product
+#print axioms MultilinearRotationalCurvature.prod_integral_le_of_lintegral_bound
+#print axioms MultilinearRotationalCurvature.integralBoundLemma_lintegral
+#print axioms MultilinearRotationalCurvature.integralBoundLemma
+
+#print axioms MultilinearRotationalCurvature.mem_curvatureSpace_iff
+#print axioms MultilinearRotationalCurvature.normal_mem_curvatureSpace
+#print axioms MultilinearRotationalCurvature.curvatureSpace_finrank_pos
+#print axioms MultilinearRotationalCurvature.regular_curvatureDimension_pos
+#print axioms MultilinearRotationalCurvature.IsPolynomial.contDiff
+#print axioms MultilinearRotationalCurvature.one_lt_inputExponent_real
+#print axioms MultilinearRotationalCurvature.inputExponent_reciprocal_sum
+#print axioms MultilinearRotationalCurvature.testing_scaling_summand
+#print axioms MultilinearRotationalCurvature.localTheorem
+
+#print axioms MultilinearRotationalCurvature.wiggleRoomProposition
+#print axioms MultilinearRotationalCurvature.projection_wiggle
+
+#print axioms MultilinearRotationalCurvature.wiggleRoomProposition_linear
+#print axioms MultilinearRotationalCurvature.discreteBLBound
+#print axioms MultilinearRotationalCurvature.angularMap_injective
+#print axioms MultilinearRotationalCurvature.blQ_pos
+#print axioms MultilinearRotationalCurvature.angularMap_contDiff
+#print axioms MultilinearRotationalCurvature.inverse_power_layercake
+#print axioms MultilinearRotationalCurvature.flag_tail_integral
+#print axioms MultilinearRotationalCurvature.flag_tail_bound
+
+-- Independent-row sublevel bounds use only Lean/Mathlib's standard axioms.
+#print axioms MultilinearRotationalCurvature.volume_coordinate_box
+#print axioms MultilinearRotationalCurvature.volume_affine_coordinate_bound
+#print axioms MultilinearRotationalCurvature.anisotropic_affine_sublevel
+#print axioms MultilinearRotationalCurvature.anisotropic_affine_sublevel_normalized
+#print axioms MultilinearRotationalCurvature.anisotropic_affine_sublevel_exists_constant
+#print axioms MultilinearRotationalCurvature.exists_prefix_basis
+#print axioms MultilinearRotationalCurvature.coordinateRows_span_top
+#print axioms MultilinearRotationalCurvature.exists_flag_row_coordinates
+#print axioms MultilinearRotationalCurvature.anisotropic_affine_sublevel_of_injective
+
+-- Layer cake, flag-rank rewriting, and the resulting affine integral bound.
+#print axioms MultilinearRotationalCurvature.inverse_power_log_layercake
+#print axioms MultilinearRotationalCurvature.inverse_power_log_layercake_truncated
+#print axioms MultilinearRotationalCurvature.finite_flag_tail_bound
+#print axioms MultilinearRotationalCurvature.pivot_product_on_flag_interval
+#print axioms MultilinearRotationalCurvature.layercake_pivot_bound_shifted
+#print axioms MultilinearRotationalCurvature.pivotWeight_eq_flagWeight
+#print axioms MultilinearRotationalCurvature.layercake_pivot_integral_bound
+#print axioms MultilinearRotationalCurvature.affine_layercake_bound
+
+-- Singular coordinates and determinant normalization.
+#print axioms MultilinearRotationalCurvature.exists_singular_norm_coordinates
+#print axioms MultilinearRotationalCurvature.exists_normalized_singular_coordinates
+#print axioms MultilinearRotationalCurvature.normalized_affine_kernel
+#print axioms MultilinearRotationalCurvature.determinant_one_singular_coordinates
+#print axioms MultilinearRotationalCurvature.orthogonal_kernel_invariant
+
+-- Admissibility, coordinate flags, and separation cutoffs in every frame.
+#print axioms MultilinearRotationalCurvature.rowRank_add_intersection
+#print axioms MultilinearRotationalCurvature.finrank_trailingFlag
+#print axioms MultilinearRotationalCurvature.closed_near_implies_open_near
+#print axioms MultilinearRotationalCurvature.exists_admissible_cutoff
+#print axioms MultilinearRotationalCurvature.admissible_cutoff_separation
+#print axioms MultilinearRotationalCurvature.admissible_nearFlag_dimension
+#print axioms MultilinearRotationalCurvature.admissible_rotate
+#print axioms MultilinearRotationalCurvature.admissible_orthogonal_cutoffs
+
+-- Local uniformity with the center's pivots and cutoffs fixed.
+#print axioms MultilinearRotationalCurvature.local_uniform_sublevel
+#print axioms MultilinearRotationalCurvature.local_uniform_separation
+#print axioms MultilinearRotationalCurvature.local_uniform_admissible_data
+#print axioms MultilinearRotationalCurvature.local_uniform_layercake
+
+-- Endpoint exponents and the discrete normalized product bound.
+#print axioms MultilinearRotationalCurvature.rankEndpoint_eq_gap_exponent
+#print axioms MultilinearRotationalCurvature.flag_sums_product_le
+#print axioms MultilinearRotationalCurvature.local_normalized_kernel_product
+
+-- Compact parameter sets and all orthogonal frames.
+#print axioms MultilinearRotationalCurvature.compact_uniform_bound
+#print axioms MultilinearRotationalCurvature.isCompact_orthogonalOperators
+#print axioms MultilinearRotationalCurvature.compact_normalized_kernel_product
+
+-- General determinant scale and the complete BL inequality.
+#print axioms MultilinearRotationalCurvature.compact_weighted_kernel_bound
+#print axioms MultilinearRotationalCurvature.blInequalityLemma
+
+-- The Jacobian and regularity proofs use only Lean/Mathlib's standard axioms.
+#print axioms MultilinearRotationalCurvature.angularMap_jacobian
+#print axioms MultilinearRotationalCurvature.angularMap_lipschitz
+#print axioms MultilinearRotationalCurvature.surfaceKernel_integrableOn_ball
+-- These additionally use precisely the external, cited general area formula.
+#print axioms MultilinearRotationalCurvature.surface_area_image
+#print axioms MultilinearRotationalCurvature.surface_area_identity
+#print axioms MultilinearRotationalCurvature.surface_area_identity_closedBall
+#print axioms MultilinearRotationalCurvature.blOmega_ne_top
+#print axioms MultilinearRotationalCurvature.blOmega_toReal_pos
+
+-- The algebraic-volume lemma uses precisely the cited Crofton and Bézout interfaces.
+#print axioms MultilinearRotationalCurvature.regularZeroSet_eq_rank
+#print axioms MultilinearRotationalCurvature.polynomialSystem_contDiff
+#print axioms MultilinearRotationalCurvature.sliceEquation_degree_le_one
+#print axioms MultilinearRotationalCurvature.transverseSlice_encard_le
+#print axioms MultilinearRotationalCurvature.algebraic_volume_bound
+#print axioms MultilinearRotationalCurvature.algebraic_volume_finite
+#print axioms MultilinearRotationalCurvature.algebraic_volume_bound_real
+
+-- Claim inside geometricBound: only the existing general area formula is external.
+#print axioms MultilinearRotationalCurvature.radial_halfspace_image_subset
+#print axioms MultilinearRotationalCurvature.singularBox_half_volume
+#print axioms MultilinearRotationalCurvature.singularBox_norm_bounds
+#print axioms MultilinearRotationalCurvature.geometric_lower_claim
+#print axioms MultilinearRotationalCurvature.geometricBound_lower_claim
+
+-- Proposition geometricBound: all external dependencies remain explicit.
+#print axioms MultilinearRotationalCurvature.jacobian_quotient_bound
+#print axioms MultilinearRotationalCurvature.graphPatchMap_surjective
+#print axioms MultilinearRotationalCurvature.graphPatch_degree_bound
+#print axioms MultilinearRotationalCurvature.scaledNormalizedGraph_regular_patch
+#print axioms MultilinearRotationalCurvature.normalized_graph_area_bound
+#print axioms MultilinearRotationalCurvature.graphLinear_normDet
+#print axioms MultilinearRotationalCurvature.restricted_singular_product_le_graph
+#print axioms MultilinearRotationalCurvature.geometricJacobian_zero_of_area_zero
+#print axioms MultilinearRotationalCurvature.geometricBound
+
+#print axioms MultilinearRotationalCurvature.blOmega_ne_top_of_injective
+#print axioms MultilinearRotationalCurvature.geometricOmega_ne_top
+
+-- Completed endpoint theorem: one explicit external interface, no sorryAx.
+#print axioms MultilinearRotationalCurvature.local_surfaceTestingCondition
+#print axioms MultilinearRotationalCurvature.localEstimate_of_surfaceTesting
+#print axioms MultilinearRotationalCurvature.localTheorem
+
+-- The former area-formula axiom is now proved from Mathlib.
+#print axioms MultilinearRotationalCurvature.AreaFormula.euclidean_area_formula
+#print axioms MultilinearRotationalCurvature.External.euclidean_area_formula
+
+-- The former singular-value interlacing axiom is now proved from Mathlib.
+#print axioms MultilinearRotationalCurvature.singularValues_isometric_restriction_le
+#print axioms MultilinearRotationalCurvature.External.singularValues_isometric_restriction_le
+
+-- The former regular-level graph-area axiom is now proved from Mathlib.
+#print axioms MultilinearRotationalCurvature.ManifoldGraph.regular_level_graph_area
+#print axioms MultilinearRotationalCurvature.External.regular_level_graph_area
+
+-- The former nonsingular real Bézout axiom is now proved from Mathlib.
+#print axioms MultilinearRotationalCurvature.Bezout.bezout_nonsingular_real
+#print axioms MultilinearRotationalCurvature.External.bezout_nonsingular_real
+
+-- Crofton and its projection-area components are proved without external axioms.
+#print axioms MultilinearRotationalCurvature.Crofton.regular_level_projection_area
+#print axioms MultilinearRotationalCurvature.Crofton.transverseSlice_projection_area
+
+-- Crofton step 4: invariant finite positive tangent averages.
+#print axioms MultilinearRotationalCurvature.Crofton.sliceProbability_rotation_preserving
+#print axioms MultilinearRotationalCurvature.Crofton.exists_tangent_average_constant
+
+-- Crofton is now proved; only the authorized Gressman interface remains.
+#print axioms MultilinearRotationalCurvature.Crofton.crofton_regular_level_unitBall
+#print axioms MultilinearRotationalCurvature.External.crofton_regular_level_unitBall

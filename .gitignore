@@ -5,7 +5,17 @@
 **/__pycache__/
 **/.DS_Store
 # Environment-owned directories are never published.
-MyPaper/.git/
-MyPaper/.agents/
-MyPaper/.codex/
-MyPaper/.aws/
+**/.git/
+**/.agents/
+**/.codex/
+**/.aws/
+
+# Lean and TeX build outputs
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 Alex Rose. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alex Rose
+-/
+import MultilinearRotationalCurvature.LocalTesting
+
+#print axioms MultilinearRotationalCurvature.polynomial_representation
+#print axioms MultilinearRotationalCurvature.fiberSystem_eq
+#print axioms MultilinearRotationalCurvature.fiberNormal_eq
+#print axioms MultilinearRotationalCurvature.fiberNormal_fderiv
+#print axioms MultilinearRotationalCurvature.mem_regularZeroSet_fiber
+#print axioms MultilinearRotationalCurvature.regularTangent_fiber
+#print axioms MultilinearRotationalCurvature.translatedLocalFiber_measurable
+#print axioms MultilinearRotationalCurvature.LocalBaseData.translated_integral_bound
+
+#print axioms MultilinearRotationalCurvature.local_fiber_integral_bound
+
+#print axioms MultilinearRotationalCurvature.testing_integral_translate
+#print axioms MultilinearRotationalCurvature.testing_integral_zero_outside
+#print axioms MultilinearRotationalCurvature.local_global_testing_bound
+#print axioms MultilinearRotationalCurvature.local_surfaceTestingCondition
